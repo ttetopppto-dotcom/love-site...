@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لأجمل بوسي ف الدنيا ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+body{
+background:linear-gradient(to bottom,#ffb6d9,#ff69b4,#111);
+overflow-x:hidden;
+color:white;
+text-align:center;
+min-height:100vh;
+padding-bottom:100px;
+}
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+overflow:hidden;
+z-index:0;
+}
+
+.heart{
+position:absolute;
+color:#ff2e63;
+font-size:20px;
+animation:float 10s linear infinite;
+opacity:.7;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) scale(0.5);
+opacity:0;
+}
+50%{
+opacity:1;
+}
+100%{
+transform:translateY(-10vh) scale(1.2);
+opacity:0;
+}
+}
+
+.container{
+position:relative;
+z-index:2;
+padding:30px;
+}
+
+h1{
+font-size:42px;
+margin-top:30px;
+color:white;
+text-shadow:0 0 20px #ff2e63;
+}
+
+.typing{
+font-size:24px;
+margin:30px auto;
+width:90%;
+min-height:100px;
+line-height:2;
+color:#fff;
+}
+
+.counter{
+margin:30px auto;
+background:rgba(255,255,255,.15);
+padding:20px;
+border-radius:25px;
+width:90%;
+max-width:500px;
+box-shadow:0 0 25px rgba(255,0,100,.4);
+backdrop-filter:blur(8px);
+}
+
+.counter h2{
+margin-bottom:15px;
+}
+
+.time{
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.box{
+background:#ff2e63;
+padding:15px;
+border-radius:20px;
+min-width:80px;
+box-shadow:0 0 15px #ff2e63;
+}
+
+.box span{
+display:block;
+font-size:28px;
+font-weight:bold;
+}
+
+.gallery{
+margin-top:40px;
+}
+
+.photo{
+margin:40px auto;
+width:90%;
+max-width:350px;
+background:rgba(255,255,255,.1);
+padding:15px;
+border-radius:25px;
+box-shadow:0 0 20px rgba(255,255,255,.2);
+}
+
+.photo img{
+width:100%;
+border-radius:20px;
+}
+
+.caption{
+margin-top:15px;
+font-size:18px;
+line-height:1.8;
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+border:none;
+border-radius:30px;
+background:#ff2e63;
+color:white;
+font-size:20px;
+cursor:pointer;
+box-shadow:0 0 20px #ff2e63;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.secret{
+display:none;
+margin-top:25px;
+font-size:24px;
+line-height:2;
+background:rgba(255,255,255,.1);
+padding:20px;
+border-radius:20px;
+animation:fade .6s;
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(.8);}
+to{opacity:1;transform:scale(1);}
+}
+
+.game{
+margin-top:50px;
+}
+
+#loveBtn{
+background:#fff;
+color:#ff2e63;
+font-weight:bold;
+}
+
+#gameText{
+margin-top:20px;
+font-size:24px;
+}
+
+audio{
+margin-top:20px;
+width:90%;
+}
+
+.passScreen{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:999;
+}
+
+.passScreen h2{
+margin-bottom:20px;
+}
+
+.passScreen input{
+padding:15px;
+border:none;
+border-radius:15px;
+width:250px;
+text-align:center;
+font-size:18px;
+margin-bottom:20px;
+}
+
+.passScreen button{
+margin:0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="passScreen" id="passScreen">
+<h2>💖 اكتبي الباسورد 💖</h2>
+<input type="password" id="password" placeholder="الباسورد">
+<button onclick="checkPass()">دخول</button>
+</div>
+
+<div class="hearts"></div>
+
+<div class="container">
+
+<h1>لأجمل بوسي ف الدنيا ❤️</h1>
+
+<div class="typing" id="typing"></div>
+
+<div class="counter">
+<h2>❤️ عداد حبنا ❤️</h2>
+
+<div class="time">
+<div class="box">
+<span id="days">0</span>
+يوم
+</div>
+
+<div class="box">
+<span id="hours">0</span>
+ساعة
+</div>
+
+<div class="box">
+<span id="minutes">0</span>
+دقيقة
+</div>
+
+<div class="box">
+<span id="seconds">0</span>
+ثانية
+</div>
+</div>
+</div>
+
+<audio controls autoplay loop>
+<source src="https://audio.jukehost.co.uk/7D6Q0W6m7pJ6F0GQfWk3m1uW9H4A0g3h" type="audio/mpeg">
+</audio>
+
+<div class="gallery">
+
+<div class="photo">
+<img src="https://i.postimg.cc/J4k8Q0xj/1.jpg">
+<div class="caption">
+كل مره بشوفك فيها بحس إن الدنيا بقت ألطف وأحلى ❤️
+</div>
+</div>
+
+<div class="photo">
+<img src="https://i.postimg.cc/13XWQ6KQ/2.jpg">
+<div class="caption">
+ضحكتك كفيلة تصلح يوم كامل بايظ 🥺❤️
+</div>
+</div>
+
+<div class="photo">
+<img src="https://i.postimg.cc/VL4f6M4z/3.jpg">
+<div class="caption">
+نفسي أفضل أشوفك مبسوطة طول العمر يا أجمل بنت ❤️
+</div>
+</div>
+
+<div class="photo">
+<img src="https://i.postimg.cc/kX6K1N9n/4.jpg">
+<div class="caption">
+أنتِ الحاجه الحلوه اللي حصلتلي بجد 🫂
+</div>
+</div>
+
+</div>
+
+<button onclick="showSecret()">💌 افتحي الرسالة السرية</button>
+
+<div class="secret" id="secret">
+كل سنه وانتي طيبه يا روحي🫂♥  
+وعبال سنين كتيييير ونكون مع بعض كمان ❤️  
+وأشوفك ديمآ مبسوطه ومش زعلانه 🥺  
+وأن شاء الله تبقي من نصيبي عشان نفسي أكلك علقه محترمه يبت😂♥
+</div>
+
+<div class="game">
+<h2>🎮 لعبة صغيرة</h2>
+<p>اضغطي الزر وشوفي بحبك قد إيه 😭❤️</p>
+
+<button id="loveBtn" onclick="loveGame()">اضغطي هنا</button>
+
+<div id="gameText"></div>
+</div>
+
+</div>
+
+<script>
+
+function checkPass(){
+let pass=document.getElementById("password").value;
+
+if(pass==="19/3/2025"){
+document.getElementById("passScreen").style.display="none";
+}else{
+alert("غلط يا بوسيي 😭❤️");
+}
+}
+
+const text=`كل سنه وانتي طيبه يا روحي🫂♥
+وعبال سنين كتيييير ونكون مع بعض كمان ❤️
+وأشوفك ديمآ مبسوطه ومش زعلانه 🥺`;
+
+let i=0;
+
+function typeWriter(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeWriter,70);
+}
+}
+
+typeWriter();
+
+const startDate = new Date("2025-03-19T00:00:00");
+
+function updateCounter(){
+
+const now = new Date();
+const diff = now - startDate;
+
+const days = Math.floor(diff / (1000*60*60*24));
+const hours = Math.floor((diff / (1000*60*60)) % 24);
+const minutes = Math.floor((diff / (1000*60)) % 60);
+const seconds = Math.floor((diff / 1000) % 60);
+
+document.getElementById("days").innerText=days;
+document.getElementById("hours").innerText=hours;
+document.getElementById("minutes").innerText=minutes;
+document.getElementById("seconds").innerText=seconds;
+
+}
+
+setInterval(updateCounter,1000);
+
+function showSecret(){
+document.getElementById("secret").style.display="block";
+}
+
+function loveGame(){
+
+const messages=[
+"بحبك قد السما ❤️",
+"أنتِ أجمل حاجه حصلتلي 🥺",
+"مستني اليوم اللي تبقي فيه معايا 🫂",
+"قلبي بيحبك بشكل مش طبيعي 😭❤️",
+"هفضل أحبك دايمًا ❤️"
+];
+
+const random=Math.floor(Math.random()*messages.length);
+
+document.getElementById("gameText").innerHTML=messages[random];
+
+}
+
+for(let i=0;i<40;i++){
+
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"%";
+heart.style.animationDuration=(5+Math.random()*10)+"s";
+heart.style.fontSize=(15+Math.random()*25)+"px";
+
+document.querySelector(".hearts").appendChild(heart);
+
+}
+
+</script>
+
+</body>
+  </html>
